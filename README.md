@@ -115,16 +115,16 @@ seq = make_sequence(
 ---
 ```mermaid
 flowchart TD
-  A[입력 n, 제약] --> B[소수 집합 P 계산]
+  A["입력 n, 제약"] --> B["소수 집합 P 계산"]
   B --> C{P에 소수 ≥ 2?}
-  C -- No --> X[에러 반환]
-  C -- Yes --> D[시작/끝 소수쌍 (s,e) 무작위 시도]
-  D --> E[path=[s], used={s}, e는 예약]
+  C -- No --> X["에러 반환"]
+  C -- Yes --> D["시작/끝 소수쌍 (s,e) 무작위 시도"]
+  D --> E["path=["s"], used={s}, e는 예약"]
   E --> F{len(path)=n-1?}
   F -- Yes --> G{e를 마지막에 붙여 OK?}
-  G -- Yes --> H[완성 반환]
-  G -- No --> I[백트래킹]
-  F -- No --> I[후보 x: 먼 값 우선 + 무작위]
+  G -- Yes --> H["완성 반환"]
+  G -- No --> I["백트래킹"]
+  F -- No --> I["후보 x: 먼 값 우선 + 무작위"]
   I -->|성공| H
   I -->|실패| D
 ```
@@ -179,9 +179,10 @@ print("all good!")
 
 ## 기여
 ---
-- 이슈/PR 환영합니다.  
+- [이슈](https://github.com/imsang27/Prime-Ends-Apfree-Permutation/issues)/[PR](https://github.com/imsang27/Prime-Ends-Apfree-Permutation/pulls) 환영합니다.  
 - 버그 리포트 시: 재현 코드, `n`, 옵션값, `seed`를 포함해 주세요.
 
 ## 변경 이력
 ---
 - **v0.1.0**: 초기 릴리스 — 생성기, 검증기, 간단 예제 제공.
+- **v0.1.1**: mermaid 다이어그램 버그 픽스 및 기여 섹션에 이슈/PR 하이퍼링크 추가.
