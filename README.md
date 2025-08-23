@@ -1,13 +1,13 @@
 # prime-ends-apfree-permutation
 ---
-시작과 끝이 **소수**이며, 인접 원소가 **연속 정수 금지**(|Δ|≠1), 인접 3항이 **등차수열 금지**(a[i] + a[i+2] ≠ 2·a[i+1])인 `1..n` 순열을 **랜덤+백트래킹**으로 생성합니다. 재현성(시드), 제약 강도(옵션), 검증 유틸을 제공합니다.
+시작과 끝이 **소수**이며, 인접 원소가 **연속 정수 금지**($\vert\Delta\vert \neq 1$), 인접 3항이 **등차수열 금지**($a[i] + a[i+2] \neq 2 \cdot a[i+1]$)인 `1..n` 순열을 **랜덤+백트래킹**으로 생성합니다. 재현성(시드), 제약 강도(옵션), 검증 유틸을 제공합니다.
 
 ## 특징
 ---
 - **끝점 소수 강제**: 첫 항·마지막 항은 [1..n] 구간의 서로 다른 소수.
 - **로컬 패턴 회피**:  
-  - 인접 연속정수 금지: `abs(a[i+1]-a[i]) != 1`  
-  - 인접 3항 등차 금지: `a[i] + a[i+2] != 2*a[i+1]`
+    - 인접 연속정수 금지: `abs(a[i+1]-a[i]) != 1`  
+    - 인접 3항 등차 금지: `a[i] + a[i+2] != 2*a[i+1]`
 - **랜덤 + 백트래킹**: 간단한 휴리스틱(“멀리 떨어진 수” 우선)으로 탐색 성능 개선.
 - **검증기 포함**: 생성된 순열이 제약을 만족하는지 즉시 점검.
 - **옵션화**: 제약을 느슨/강하게 조정 가능. 시드로 결과 재현.
@@ -119,8 +119,8 @@ flowchart TD
   B --> C{P에 소수 ≥ 2?}
   C -- No --> X["에러 반환"]
   C -- Yes --> D["시작/끝 소수쌍 (s,e) 무작위 시도"]
-  D --> E["path=["s"], used={s}, e는 예약"]
-  E --> F{len(path)=n-1?}
+  D --> E["path=[s], used={s}, e는 예약"]
+  E --> F{"len(path)=n-1?"}
   F -- Yes --> G{e를 마지막에 붙여 OK?}
   G -- Yes --> H["완성 반환"]
   G -- No --> I["백트래킹"]
@@ -165,8 +165,8 @@ print("all good!")
 ---
 ```text
 .
-├─ generator.py        # make_sequence, validate_sequence 등 핵심 로직
-├─ example.py          # 빠른 실행 예시
+├─ generator.py      # make_sequence, validate_sequence 등 핵심 로직
+├─ interactive.py    # 빠른 실행 예시
 ├─ README.md
 └─ LICENSE
 ```
@@ -179,7 +179,7 @@ print("all good!")
 
 ## 기여
 ---
-- [이슈](https://github.com/imsang27/Prime-Ends-Apfree-Permutation/issues)/[PR](https://github.com/imsang27/Prime-Ends-Apfree-Permutation/pulls) 환영합니다.  
+- [Issue](https://github.com/imsang27/Prime-Ends-Apfree-Permutation/issues)/[PR](https://github.com/imsang27/Prime-Ends-Apfree-Permutation/pulls) 환영합니다.
 - 버그 리포트 시: 재현 코드, `n`, 옵션값, `seed`를 포함해 주세요.
 
 ## 변경 이력
