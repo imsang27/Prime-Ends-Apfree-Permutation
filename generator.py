@@ -15,7 +15,7 @@ assert validate_sequence(seq)
 import random
 from math import isqrt
 
-def primes_upto(n: int):
+def _primes_upto(n: int):
     if n < 2:
         return []
     sieve = [True]*(n+1)
@@ -27,7 +27,7 @@ def primes_upto(n: int):
             sieve[start:n+1:step] = [False]*(((n - start)//step) + 1)
     return [i for i,v in enumerate(sieve) if v]
 
-def is_prime(x: int) -> bool:
+def _is_prime(x: int) -> bool:
     if x < 2: return False
     if x % 2 == 0: return x == 2
     r = isqrt(x)
@@ -43,7 +43,7 @@ def validate_sequence(seq, forbid_adj_consecutive=True, forbid_local_AP=True):
     # 1) 순열인지
     if sorted(seq) != list(range(1, n+1)): return False
     # 2) 끝점 소수
-    if not (is_prime(seq[0]) and is_prime(seq[-1])): return False
+    if not (_is_prime(seq[0]) and _is_prime(seq[-1])): return False
     # 3) 인접 제약
     for i in range(n-1):
         if forbid_adj_consecutive and abs(seq[i+1]-seq[i]) == 1:
@@ -73,7 +73,7 @@ def make_sequence(
     if n < 3:
         raise ValueError("n>=3 이어야 시작과 끝을 모두 소수로 만들 가능성이 큽니다.")
 
-    primes = primes_upto(n)
+    primes = _primes_upto(n)
     if len(primes) == 0:
         raise ValueError("구간 [1..n]에 소수가 없습니다.")
     if len(primes) == 1:
@@ -87,7 +87,7 @@ def make_sequence(
                 prime_pairs.append((s,e))
     random.shuffle(prime_pairs)
 
-    def ok_next(path, x):
+    def _ok_next(path, x):
         """현재 path 뒤에 x를 붙일 수 있는지 검사"""
         if x in used: return False
         # 인접 연속정수 금지
@@ -111,7 +111,7 @@ def make_sequence(
         available = set(range(1, n+1)) - used - {e}
 
         # 휴리스틱: 현재 마지막 값과 '멀리 떨어진 수'부터 시도
-        def candidate_order(last, avail):
+        def _candidate_order(last, avail):
             cand = list(avail)
             cand.sort(key=lambda x: -abs(x - last))  # 먼 수 우선
             # 동일 거리에서는 랜덤 섞기
@@ -125,23 +125,23 @@ def make_sequence(
             return cand
 
         # 백트래킹 (깊이: n-1까지 채우고 마지막에 e 검증)
-        def dfs():
+        def _dfs():
             nonlocal path, used, available
             if len(path) == n-1:
                 # 마지막에 e 배치 시도
-                if ok_next(path, e):
+                if _ok_next(path, e):
                     path.append(e)
                     used.add(e)
                     return True
                 return False
 
             last = path[-1]
-            for x in candidate_order(last, available):
-                if ok_next(path, x):
+            for x in _candidate_order(last, available):
+                if _ok_next(path, x):
                     path.append(x)
                     used.add(x)
                     available.remove(x)
-                    if dfs():
+                    if _dfs():
                         return True
                     # backtrack
                     path.pop()
@@ -149,7 +149,7 @@ def make_sequence(
                     available.add(x)
             return False
 
-        if dfs():
+        if _dfs():
             assert validate_sequence(path, forbid_adj_consecutive, forbid_local_AP)
             return path
 

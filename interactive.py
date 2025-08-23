@@ -6,7 +6,7 @@ interactive.py
 from generator import make_sequence, validate_sequence
 import json
 
-def ask_int(prompt: str, default: int | None = None, min_val: int | None = None) -> int:
+def _ask_int(prompt: str, default: int | None = None, min_val: int | None = None) -> int:
     while True:
         msg = f"{prompt} " + (f"[기본 {default}] " if default is not None else "")
         s = input(msg).strip()
@@ -24,7 +24,7 @@ def ask_int(prompt: str, default: int | None = None, min_val: int | None = None)
         except ValueError:
             print("정수를 입력하세요.")
 
-def ask_bool(prompt: str, default: bool = True) -> bool:
+def _ask_bool(prompt: str, default: bool = True) -> bool:
     hint = "(Y/n)" if default else "(y/N)"
     while True:
         s = input(f"{prompt} {hint} ").strip().lower()
@@ -36,7 +36,7 @@ def ask_bool(prompt: str, default: bool = True) -> bool:
             return False
         print("y 또는 n으로 입력하세요.")
 
-def ask_optional_int(prompt: str):
+def _ask_optional_int(prompt: str):
     s = input(f"{prompt} [Enter=없음] ").strip()
     if s == "":
         return None
@@ -48,11 +48,11 @@ def ask_optional_int(prompt: str):
 
 def main():
     print("=== prime-ends-apfree-permutation (interactive) ===")
-    n = ask_int("n(순열 크기)?", min_val=3)
-    seed = ask_optional_int("seed(정수, 선택)?")
-    forbid_adj = ask_bool("인접 연속정수 금지할까요?", default=True)
-    forbid_ap3 = ask_bool("인접 3항 등차(AP3) 금지할까요?", default=True)
-    max_rst = ask_int("max_restarts(시작/끝 소수쌍 재시도 한도)?", default=2000, min_val=1)
+    n = _ask_int("n(순열 크기)?", min_val=3)
+    seed = _ask_optional_int("seed(정수, 선택)?")
+    forbid_adj = _ask_bool("인접 연속정수 금지할까요?", default=True)
+    forbid_ap3 = _ask_bool("인접 3항 등차(AP3) 금지할까요?", default=True)
+    max_rst = _ask_int("max_restarts(시작/끝 소수쌍 재시도 한도)?", default=2000, min_val=1)
 
     try:
         seq = make_sequence(
@@ -69,7 +69,7 @@ def main():
         print("공백 구분:", " ".join(map(str, seq)))
         print("valid:", valid)
 
-        if ask_bool("JSON 파일로 저장할까요?", default=False):
+        if _ask_bool("JSON 파일로 저장할까요?", default=False):
             default_name = f"sequence_n{n}_seed{seed if seed is not None else 'none'}.json"
             name = input(f"파일명? [기본 {default_name}] ").strip() or default_name
             with open(name, "w", encoding="utf-8") as f:
