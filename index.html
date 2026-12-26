@@ -92,8 +92,8 @@ function makeSequence({n,seed,adj=true,ap=true,budget=3e6}){
   for(let left=Math.min(2000,pairs.length);left--;){
     const[s,e]=pairs.pop(),path=[s],used=new Uint8Array(n+1);used[s]=used[e]=1;pair++;
     const ok=x=>{const m=path.length,l=path[m-1];return!(adj&&Math.abs(x-l)===1)&&!(ap&&m>1&&path[m-2]+x===2*l)};
-    /* 먼 수부터: 후보를 거리순으로 늘어놓은 것과 같은 순서(같은 거리면 작은 수 먼저) */
-    const order=l=>{const o=[];for(let d=Math.max(l-1,n-l);d>0;d--){if(l-d>0&&!used[l-d])o.push(l-d);if(l+d<=n&&!used[l+d])o.push(l+d)}return o};
+    /* 먼 수부터: 후보를 거리순으로 늘어놓은 것과 같은 순서(같은 거리의 두 수는 원본처럼 순서를 섞는다) */
+    const order=l=>{const o=[];for(let d=Math.max(l-1,n-l);d>0;d--){const t=[];if(l-d>0&&!used[l-d])t.push(l-d);if(l+d<=n&&!used[l+d])t.push(l+d);if(t.length>1)R.shuffle(t);o.push(...t)}return o};
     const stack=[];let done=false;
     if(n===2){if(ok(e))done=true}else stack.push({o:order(s),i:0});
     while(stack.length){

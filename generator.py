@@ -120,7 +120,10 @@ def make_sequence(
                 j = i
                 while j < len(cand) and abs(cand[j]-last) == abs(cand[i]-last):
                     j += 1
-                random.shuffle(cand[i:j])
+                # 슬라이스는 복사본이라, 섞은 뒤 다시 넣어야 실제로 순서가 바뀐다
+                tied = cand[i:j]
+                random.shuffle(tied)
+                cand[i:j] = tied
                 i = j
             return cand
 
